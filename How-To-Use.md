@@ -31,3 +31,22 @@ example of a single embed in one XML file.
     </embed>
 </embeds>
 ```
+
+and then can be used by an ``EmbedManager`` instance
+
+```py
+import discord
+from discord.ext import commands
+
+import qalib
+
+bot = commands.AutoShardedBot(command_prefix="!", intents=discord.Intents.all())
+
+@bot.command()
+@qalib.embed_manager("templates/test.xml")
+async def test(ctx):
+
+    await ctx.rendered_send("test_key", keywords={
+        "todays_date": datetime.datetime.now()
+    })
+```
