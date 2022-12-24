@@ -1,5 +1,3 @@
-# Jinja XML Renderer
-
 ## How to Use Jinja
 
 Jinja2's documentation is pretty extensive, and is capabilities are wide. This is why we gave the option to leverage Jinja. You can checkout Jinja2 [here](https://palletsprojects.com/p/jinja/).
