@@ -1,3 +1,7 @@
+Here we will be talking about how to use the interface of the QalibContext
+
+# Simple Usage
+
 First make the XML files containing your embeds in a separate directory (for the sake of simplicity, it will be called templates).
 
 example of a single embed in one XML file.
