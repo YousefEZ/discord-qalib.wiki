@@ -23,6 +23,8 @@ _This file was stored in the ~/templates/ directory as "balance.xml"_
 
 -------
 
+## Using Jinja Manager
+
 To use the Jinja XML Renderer is simple, there are two ways of using it. The first way is to decorate the commands
 
 ```py
