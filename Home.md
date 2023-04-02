@@ -7,16 +7,18 @@ Discord-Qalib is an extension that wraps around and extends [discord.py](https:/
 A simple example ``.xml`` file would be
 ```xml
 <discord>
-    <embed key="balance">
-        <title>Hello {player.name}</title>
-        <colour>cyan</colour>
-        <fields>
-            <field>
-	        <title>Balance Remaining</title>
-		<value>${player.balance}</value>
-	    </field>
-	</fields>
-    </embed>
+    <message key="balance">
+        <embed>
+            <title>Hello {player.name}</title>
+            <colour>cyan</colour>
+            <fields>
+                <field>
+	            <title>Balance Remaining</title>
+		    <value>${player.balance}</value>
+            	</field>
+    	    </fields>
+        </embed>
+    </message>
 </discord>
 ```
 _stored as ``balance.xml`` in the templates directory_
