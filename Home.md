@@ -32,6 +32,7 @@ from typing import Literal
 from discord.ext import commands
 
 import qalib
+from qalib.template_engines import formatter 
 
 bot = commands.AutoShardedBot(command_prefix="!", intents=discord.Intents.all())
 Messages = Literal["balance"]
@@ -42,9 +43,10 @@ class Player:
     name: str
     balance: float
 
+
 @bot.command()
-@qalib.embed_manager("templates/balance.xml")
-def balance(ctx: QalibContext[Messages], name: str):
+@qalib.qalib_context(formatter.Formatter(), "templates/balance.xml")
+def balance(ctx: qalib.QalibContext[Messages], name: str):
     await ctx.rendered_send("balance", keywords={"player": Player(name, 1000.0)})
 ```
 
