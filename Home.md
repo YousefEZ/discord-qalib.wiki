@@ -27,12 +27,15 @@ and can be used in the source code as such
 
 ```py
 from dataclasses import dataclass
+from typing import Literal
 
 from discord.ext import commands
 
 import qalib
 
 bot = commands.AutoShardedBot(command_prefix="!", intents=discord.Intents.all())
+Messages = Literal["balance"]
+
 
 @dataclass
 class Player:
@@ -41,7 +44,7 @@ class Player:
 
 @bot.command()
 @qalib.embed_manager("templates/balance.xml")
-def balance(ctx, name: str):
+def balance(ctx: QalibContext[Messages], name: str):
     await ctx.rendered_send("balance", keywords={"player": Player(name, 1000.0)})
 ```
 
